@@ -1,51 +1,59 @@
-import { flightText } from './considernext';
+import { flightText, readArray } from './considernext';
 import { fetchWithRetry } from './http';
 import type { JobBoardScraper, ScrapedJob } from './types';
 
 // Project A's careers page — a next.js site over the fund's greenhouse
-// account, listing its own openings and, under "Roles at portfolio
-// companies", the roles it recruits for its companies. Each row links a page
-// of the site's own (/careers/<greenhouse id>) and names the title, the
-// company, the category and the place; the job's page carries the
-// description as html in its server payload.
+// account, listing its own openings and the roles it recruits for its
+// companies. Since 2026-12 the rows are plain server-rendered links, and the
+// list behind them travels in the page's server payload as json, one array
+// per source ("greenhouse":[{"id","title","companyName","departments",
+// "location"},…]); each job has a page of the site's own
+// (/careers/<greenhouse id>) whose payload carries the description as html.
 
 const PAGE = 'https://www.project-a.vc/careers';
 const NOT_A_JOB = /\bopen application\b|\bunsolicited application\b/i;
 
-// a string of the payload, its escapes undone
-const unquote = (s: string) => JSON.parse(`"${s}"`) as string;
+interface ListedJob {
+	id?: number | string;
+	title?: string | null;
+	companyName?: string | null;
+	departments?: (string | null)[] | null;
+	location?: string | null;
+}
 
 export const board: JobBoardScraper = {
 	async list() {
 		const resp = await fetchWithRetry(PAGE);
 		if (!resp.ok) throw new Error(`${PAGE}: the page answered ${resp.status}`);
 		const flight = flightText(await resp.text());
-		const rows = [
-			...flight.matchAll(/\["\$","a","\d+,(\d+)",\{"href":"(https:\/\/www\.project-a\.vc\/careers\/\d+)"/g)
-		];
 		const byKey = new Map<string, ScrapedJob>();
-		rows.forEach((m, i) => {
-			const [, id, url] = m;
-			if (byKey.has(id)) return;
-			const row = flight.slice(m.index, rows[i + 1]?.index ?? m.index + 6000);
-			const title = row.match(/\["\$","h4",null,\{[^{}]*?"children":"((?:[^"\\]|\\.)*)"/)?.[1];
-			// the company, then the category, as plain text cells
-			const cells = [...row.matchAll(/"className":"textStyle_body\.regular[^"]*","children":"((?:[^"\\]|\\.)*)"/g)];
-			if (!title || NOT_A_JOB.test(unquote(title))) return;
-			byKey.set(id, {
-				key: id,
-				company: cells[0] ? unquote(cells[0][1]).trim() : 'Project A',
-				companyUrl: '',
-				title: unquote(title).trim(),
-				url,
-				applyUrl: url,
-				category: row.match(/"data-category":"((?:[^"\\]|\\.)*)"/)?.[1]?.trim() ?? '',
-				sector: '',
-				location: row.match(/"data-location":"((?:[^"\\]|\\.)*)"/)?.[1]?.trim() ?? '',
-				salary: null,
-				postedAt: null
-			});
-		});
+		for (const m of flight.matchAll(/"\w+":(?=\[\{"id":\d+,"title":)/g)) {
+			let listed: ListedJob[];
+			try {
+				listed = JSON.parse(readArray(flight, m.index + m[0].length));
+			} catch {
+				continue;
+			}
+			for (const j of listed) {
+				const id = String(j.id ?? '');
+				const title = (j.title ?? '').trim();
+				if (!/^\d+$/.test(id) || !title || NOT_A_JOB.test(title) || byKey.has(id)) continue;
+				const url = `${PAGE}/${id}`;
+				byKey.set(id, {
+					key: id,
+					company: (j.companyName ?? '').trim() || 'Project A',
+					companyUrl: '',
+					title,
+					url,
+					applyUrl: url,
+					category: (j.departments ?? []).map((d) => (d ?? '').trim()).filter(Boolean).join(', '),
+					sector: '',
+					location: (j.location ?? '').trim(),
+					salary: null,
+					postedAt: null
+				});
+			}
+		}
 		if (byKey.size === 0) throw new Error(`${PAGE}: no job rows in the page's data`);
 		return [...byKey.values()];
 	},
