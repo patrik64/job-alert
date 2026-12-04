@@ -35,13 +35,24 @@ const only = arg('--only')?.split(',').filter(Boolean);
 const RESULTS_FILE = arg('--results') ?? 'fetch-results.json';
 
 // every board the server's registry knows — including one just added to the
-// code that has never been fetched: its first fetch imports the baseline
+// code that has never been fetched: its first fetch imports the baseline.
+// This first request of the night lands on a cold function, and now and then
+// its database connection times out while the function starts (2026-12-04:
+// supabase's pooler answered EAUTHTIMEOUT, the next start a second later was
+// fine) — so the list is asked for a few times before the night is given up
 let funds;
-try {
-	funds = await call('listBoards', []);
-} catch (err) {
-	console.error(`failed to list the boards: ${err instanceof Error ? err.message : err}`);
-	process.exit(1);
+for (let attempt = 1; !funds; attempt++) {
+	try {
+		funds = await call('listBoards', []);
+	} catch (err) {
+		const message = err instanceof Error ? err.message : err;
+		if (attempt >= 3) {
+			console.error(`failed to list the boards: ${message}`);
+			process.exit(1);
+		}
+		console.log(`listing the boards failed (${message}), trying again in 30s`);
+		await new Promise((resolve) => setTimeout(resolve, 30_000));
+	}
 }
 if (only) {
 	const known = new Map(funds.map((f) => [f.slug, f]));
