@@ -12,7 +12,7 @@ groma:
 description: Drives the refresh of every board through the web app
 ---
 
-Calls the web app's backend methods over HTTP: listBoards, then fetchFund per board and enrichFund passes until no descriptions remain, then tidyDetails, renderFeeds and renderStatistics. Retries failed enrichment passes, reports per-board outcomes, and writes fetch-results.json for the announcer. --only narrows the run to chosen boards.
+Calls the web app's backend methods over HTTP: listBoards, then fetchFund per board and enrichFund passes until no descriptions remain, then tidyDetails, renderFeeds and renderStatistics. The board list is asked for up to three times, 30 seconds apart, because the night's first request lands on a cold function whose database login can time out. Failed enrichment passes are retried, and boards that failed are fetched once more at the end when no more than a fifth of them failed. Reports per-board outcomes and writes fetch-results.json for the announcer. --only narrows the run to chosen boards.
 
 ## Relationships
 
