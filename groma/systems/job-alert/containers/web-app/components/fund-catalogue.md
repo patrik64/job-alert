@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/shared/funds.ts
   technology: TypeScript
+  icon: directory
 description: 'The tracked funds: slug, name and board address'
 ---
 

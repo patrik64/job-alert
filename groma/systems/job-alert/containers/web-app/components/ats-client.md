@@ -13,6 +13,7 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/greenhouse.ts
   technology: TypeScript
+  icon: inbox
 description: Reads postings from applicant tracking systems' open APIs
 ---
 

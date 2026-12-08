@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/shared/site.ts
   technology: TypeScript
+  icon: settings
 description: Shared constants about this deployment
 ---
 

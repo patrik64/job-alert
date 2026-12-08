@@ -6,6 +6,8 @@ groma:
   id: nightly-refresh
   parent: job-alert
   technology: Node.js 24 script, no dependencies
+  icon: sync
+  color: orange
 description: Command-line driver of the nightly board refresh
 ---
 

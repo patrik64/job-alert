@@ -12,6 +12,7 @@ groma:
       file: src/lib/jobs.ts
       symbol: jobMeta
   technology: TypeScript
+  icon: text
 description: Formats a job's function, place and pay for display
 ---
 

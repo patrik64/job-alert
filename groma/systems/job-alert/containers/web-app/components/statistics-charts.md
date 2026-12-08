@@ -12,6 +12,7 @@ groma:
       file: src/lib/charts/palette.ts
       symbol: PALETTE
   technology: Chart.js
+  icon: chart
 description: Chart configurations and colours for the statistics page
 ---
 

@@ -3,6 +3,8 @@ type: Groma Group
 title: Board scraping
 groma:
   id: web-app-board-scraping
+  icon: board
+  color: orange
 ---
 
 ## Members

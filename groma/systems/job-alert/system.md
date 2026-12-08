@@ -4,6 +4,7 @@ title: job alert
 status: stable
 groma:
   id: job-alert
+  icon: radar
 description: Tracks VC portfolio job boards and surfaces each night's new jobs
 ---
 

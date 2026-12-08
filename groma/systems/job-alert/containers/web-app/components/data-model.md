@@ -21,6 +21,7 @@ groma:
       file: src/shared/StatisticsRow.ts
       symbol: StatisticsRow
   technology: remult entities
+  icon: table
 description: The stored tables and what the API may read of them
 ---
 

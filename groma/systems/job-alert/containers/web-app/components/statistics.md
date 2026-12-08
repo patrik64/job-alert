@@ -12,6 +12,7 @@ groma:
       file: src/routes/statistics.json/+server.ts
       symbol: GET
   technology: TypeScript, JSON
+  icon: history
 description: Nightly ledger of newcomer counts and its monthly summary
 ---
 

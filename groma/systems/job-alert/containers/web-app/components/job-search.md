@@ -10,6 +10,7 @@ groma:
       file: src/server/search.ts
       symbol: searchJobs
   technology: Postgres full-text word index
+  icon: search
 description: Searches every listed job
 ---
 

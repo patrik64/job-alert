@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/http.ts
   technology: TypeScript, fetch
+  icon: network
 description: Polite HTTP for every scraper
 ---
 

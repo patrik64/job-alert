@@ -6,6 +6,7 @@ groma:
   id: web-app
   parent: job-alert
   technology: SvelteKit 2, Svelte 5, remult, Tailwind CSS 4 on Vercel (Node.js functions)
+  icon: browser
 description: The site, its APIs, and the scraping engine behind them
 ---
 

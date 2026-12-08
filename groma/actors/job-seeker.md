@@ -5,6 +5,7 @@ description: Looks for work at VC-backed companies
 status: stable
 groma:
   id: job-seeker
+  icon: person
 ---
 
 Someone looking for a job at a venture-backed company. They browse the site's boards, search, timeline, rust jobs and statistics pages, subscribe to the topic RSS feeds, query the public jobs API for recent postings, and follow the rust announcements on Bluesky.

@@ -12,6 +12,7 @@ groma:
       file: src/routes/api/v1/jobs/+server.ts
       symbol: GET
   technology: SvelteKit endpoint, SQL, JSON or Markdown
+  icon: gateway
 description: 'GET /api/v1/jobs: recent jobs filtered as a job seeker asks'
 ---
 

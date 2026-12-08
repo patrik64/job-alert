@@ -6,6 +6,7 @@ status: stable
 groma:
   id: github-actions
   technology: Scheduled workflow (daily-fetch.yml)
+  icon: scheduler
 ---
 
 The daily-fetch workflow fires once a night at 22:43 UTC, or by hand, on a bare Ubuntu runner with Node 24. It runs the refresh script and then the Bluesky announcement, the latter even when some boards failed.

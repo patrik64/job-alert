@@ -10,6 +10,7 @@ groma:
       file: src/shared/posting.ts
       symbol: postingKey
   technology: TypeScript
+  icon: key
 description: Normalizes a posting link into the key its description is stored under
 ---
 

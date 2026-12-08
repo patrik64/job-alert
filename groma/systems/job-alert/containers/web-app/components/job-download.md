@@ -10,6 +10,7 @@ groma:
       file: src/routes/download/+server.ts
       symbol: GET
   technology: SvelteKit endpoint
+  icon: package
 description: Development-only JSON export of every listed job
 ---
 

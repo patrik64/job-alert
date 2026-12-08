@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/shared/ScrapeController.ts
   technology: remult backend methods, raw SQL
+  icon: core
 description: Refreshes boards and answers the app's heavier queries
 ---
 

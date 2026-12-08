@@ -3,6 +3,8 @@ type: Groma Group
 title: Shared rules
 groma:
   id: web-app-shared-rules
+  icon: policy
+  color: yellow
 ---
 
 ## Members

@@ -3,6 +3,8 @@ type: Groma Group
 title: Backend and data
 groma:
   id: web-app-backend-and-data
+  icon: database
+  color: blue
 ---
 
 ## Members

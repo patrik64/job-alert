@@ -9,6 +9,7 @@ groma:
     - scanner: javascript
       file: scripts/bluesky.mjs
   technology: AT Protocol XRPC
+  icon: chat
 description: Posts rich-text threads to Bluesky
 ---
 

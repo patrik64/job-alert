@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/server/regions.ts
   technology: TypeScript
+  icon: location
 description: Reads regions and remote status from free-text locations
 ---
 

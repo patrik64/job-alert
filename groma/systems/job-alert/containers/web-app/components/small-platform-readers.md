@@ -16,6 +16,7 @@ groma:
       file: src/server/scrapers/wttj.ts
       symbol: wttjBoard
   technology: TypeScript
+  icon: blocks
 description: Readers for Niceboard and Welcome to the Jungle boards
 ---
 

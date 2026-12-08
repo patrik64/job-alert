@@ -40,6 +40,7 @@ groma:
       file: src/routes/rss-ux.xml/+server.ts
       symbol: GET
   technology: TypeScript, RSS 2.0
+  icon: feed
 description: Topic feeds of each night's newcomers
 ---
 

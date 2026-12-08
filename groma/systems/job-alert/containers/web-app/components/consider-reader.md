@@ -12,6 +12,7 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/considernext.ts
   technology: TypeScript
+  icon: plugin
 description: Lists boards hosted on Consider, old and new
 ---
 

@@ -977,6 +977,7 @@ groma:
       file: src/server/scrapers/zetta.ts
       symbol: board
   technology: TypeScript
+  icon: layers
 description: One scraper per tracked fund, registered by slug
 ---
 

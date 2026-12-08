@@ -15,6 +15,7 @@ groma:
     - scanner: typescript
       file: src/routes/api/[...remult]/+server.ts
   technology: remult over SvelteKit hooks, pg pool
+  icon: api
 description: Serves the entities and backend methods over HTTP
 ---
 

@@ -9,6 +9,7 @@ groma:
     - scanner: javascript
       file: scripts/fetch-all.mjs
   technology: Node.js
+  icon: pipeline
 description: Drives the refresh of every board through the web app
 ---
 

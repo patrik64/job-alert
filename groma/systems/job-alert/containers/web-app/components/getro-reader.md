@@ -9,6 +9,7 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/getro.ts
   technology: TypeScript
+  icon: integration
 description: Lists and details boards hosted on Getro
 ---
 

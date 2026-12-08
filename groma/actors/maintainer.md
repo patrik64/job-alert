@@ -5,6 +5,7 @@ description: Keeps the board scrapers working
 status: stable
 groma:
   id: maintainer
+  icon: developer
 ---
 
 The developer who runs the project. They add a board by writing its scraper and catalogue entry, fix scrapers when a board changes shape, and run the refresh script by hand for chosen boards or against a local dev server, where the dashboard also offers refresh buttons.

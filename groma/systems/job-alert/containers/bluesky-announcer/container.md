@@ -6,6 +6,8 @@ groma:
   id: bluesky-announcer
   parent: job-alert
   technology: Node.js 24 scripts, run TypeScript directly
+  icon: notification
+  color: pink
 description: Command-line announcer of the night's new rust jobs
 ---
 

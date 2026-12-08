@@ -9,6 +9,7 @@ groma:
     - scanner: javascript
       file: scripts/post-rust-jobs.mjs
   technology: Node.js
+  icon: funnel
 description: Picks the night's new rust jobs in Europe and composes the posts
 ---
 
