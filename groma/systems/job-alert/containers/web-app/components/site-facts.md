@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/shared/site.ts
-  group: Shared rules
   technology: TypeScript
 description: Shared constants about this deployment
 ---

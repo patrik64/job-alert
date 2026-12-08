@@ -12,7 +12,6 @@ groma:
       file: src/server/scrapers/ashby.ts
     - scanner: typescript
       file: src/server/scrapers/greenhouse.ts
-  group: Board scraping
   technology: TypeScript
 description: Reads postings from applicant tracking systems' open APIs
 ---

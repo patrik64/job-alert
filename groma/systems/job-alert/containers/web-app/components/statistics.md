@@ -11,7 +11,6 @@ groma:
     - scanner: typescript
       file: src/routes/statistics.json/+server.ts
       symbol: GET
-  group: Publishing
   technology: TypeScript, JSON
 description: Nightly ledger of newcomer counts and its monthly summary
 ---

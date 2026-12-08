@@ -39,7 +39,6 @@ groma:
     - scanner: typescript
       file: src/routes/rss-ux.xml/+server.ts
       symbol: GET
-  group: Publishing
   technology: TypeScript, RSS 2.0
 description: Topic feeds of each night's newcomers
 ---

@@ -11,7 +11,6 @@ groma:
     - scanner: typescript
       file: src/routes/api/v1/jobs/+server.ts
       symbol: GET
-  group: Publishing
   technology: SvelteKit endpoint, SQL, JSON or Markdown
 description: 'GET /api/v1/jobs: recent jobs filtered as a job seeker asks'
 ---

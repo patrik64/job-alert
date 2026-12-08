@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/server/regions.ts
-  group: Shared rules
   technology: TypeScript
 description: Reads regions and remote status from free-text locations
 ---

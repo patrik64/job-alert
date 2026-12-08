@@ -11,7 +11,6 @@ groma:
       symbol: considerBoard
     - scanner: typescript
       file: src/server/scrapers/considernext.ts
-  group: Board scraping
   technology: TypeScript
 description: Lists boards hosted on Consider, old and new
 ---

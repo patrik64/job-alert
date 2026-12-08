@@ -891,9 +891,6 @@ groma:
       file: src/server/scrapers/trueventures.ts
       symbol: board
     - scanner: typescript
-      file: src/server/scrapers/tsvc.ts
-      symbol: board
-    - scanner: typescript
       file: src/server/scrapers/tusk.ts
       symbol: board
     - scanner: typescript
@@ -979,7 +976,6 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/zetta.ts
       symbol: board
-  group: Board scraping
   technology: TypeScript
 description: One scraper per tracked fund, registered by slug
 ---

@@ -11,7 +11,6 @@ groma:
     - scanner: typescript
       file: src/lib/jobs.ts
       symbol: jobMeta
-  group: Shared rules
   technology: TypeScript
 description: Formats a job's function, place and pay for display
 ---

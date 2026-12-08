@@ -20,7 +20,6 @@ groma:
     - scanner: typescript
       file: src/shared/StatisticsRow.ts
       symbol: StatisticsRow
-  group: Backend and data
   technology: remult entities
 description: The stored tables and what the API may read of them
 ---

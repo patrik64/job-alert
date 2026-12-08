@@ -1,12 +1,8 @@
 {
-  "exclude": [
-    "/scripts/test-scrapers.ts",
-    "/vite.config.ts"
-  ],
   "scanners": [
     {
       "id": "javascript",
-      "source": "@groma/scanner-javascript@0.2.3",
+      "source": "@groma/scanner-javascript@0.2.6",
       "include": [
         "**/*.js",
         "**/*.mjs",
@@ -30,7 +26,7 @@
     },
     {
       "id": "typescript",
-      "source": "@groma/scanner-typescript@0.2.4",
+      "source": "@groma/scanner-typescript@0.2.6",
       "include": [
         "**/*.ts",
         "**/*.tsx",
@@ -59,5 +55,9 @@
       "id": "backlog",
       "version": "1.55.3"
     }
+  ],
+  "exclude": [
+    "/scripts/test-scrapers.ts",
+    "/vite.config.ts"
   ]
 }

@@ -11,7 +11,6 @@ groma:
     - scanner: typescript
       file: src/lib/charts/palette.ts
       symbol: PALETTE
-  group: Publishing
   technology: Chart.js
 description: Chart configurations and colours for the statistics page
 ---

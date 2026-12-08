@@ -15,7 +15,6 @@ groma:
     - scanner: typescript
       file: src/server/scrapers/wttj.ts
       symbol: wttjBoard
-  group: Board scraping
   technology: TypeScript
 description: Readers for Niceboard and Welcome to the Jungle boards
 ---

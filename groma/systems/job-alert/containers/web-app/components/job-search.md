@@ -9,7 +9,6 @@ groma:
     - scanner: typescript
       file: src/server/search.ts
       symbol: searchJobs
-  group: Publishing
   technology: Postgres full-text word index
 description: Searches every listed job
 ---

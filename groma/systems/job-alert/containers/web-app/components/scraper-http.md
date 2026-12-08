@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/server/scrapers/http.ts
-  group: Board scraping
   technology: TypeScript, fetch
 description: Polite HTTP for every scraper
 ---

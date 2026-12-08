@@ -295,7 +295,6 @@ import { board as trailhead } from './trailhead';
 import { board as transform } from './transform';
 import { board as transition } from './transition';
 import { board as trueventures } from './trueventures';
-import { board as tsvc } from './tsvc';
 import { board as tusk } from './tusk';
 import { board as type1 } from './type1';
 import { board as ulu } from './ulu';
@@ -620,7 +619,6 @@ const impls: Record<string, JobBoardScraper> = {
 	transform,
 	transition,
 	trueventures,
-	tsvc,
 	tusk,
 	type1,
 	ulu,

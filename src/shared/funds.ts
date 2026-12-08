@@ -302,7 +302,6 @@ export const FUNDS: FundInfo[] = [
 	{ slug: 'transform', name: 'Transformation Capital', url: 'https://careers.transformcap.com/jobs' },
 	{ slug: 'transition', name: 'Transition Ventures', url: 'https://jobs.transition.vc/jobs' },
 	{ slug: 'trueventures', name: 'True Ventures', url: 'https://jobs.trueventures.com/jobs' },
-	{ slug: 'tsvc', name: 'TSVC', url: 'https://www.tsvcap.com/jobs' },
 	{ slug: 'tusk', name: 'Tusk Venture Partners', url: 'https://jobs.tusk.vc/jobs' },
 	{ slug: 'type1', name: 'Type One Ventures', url: 'https://jobs.type1ventures.com/jobs' },
 	{ slug: 'ulu', name: 'Ulu Ventures', url: 'https://jobs.uluventures.com/jobs' },

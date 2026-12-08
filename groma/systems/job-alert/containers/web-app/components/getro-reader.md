@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/server/scrapers/getro.ts
-  group: Board scraping
   technology: TypeScript
 description: Lists and details boards hosted on Getro
 ---

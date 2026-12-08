@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/shared/funds.ts
-  group: Shared rules
   technology: TypeScript
 description: 'The tracked funds: slug, name and board address'
 ---

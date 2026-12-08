@@ -8,7 +8,6 @@ groma:
   code:
     - scanner: typescript
       file: src/shared/ScrapeController.ts
-  group: Backend and data
   technology: remult backend methods, raw SQL
 description: Refreshes boards and answers the app's heavier queries
 ---

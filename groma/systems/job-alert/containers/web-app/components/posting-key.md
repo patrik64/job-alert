@@ -9,7 +9,6 @@ groma:
     - scanner: typescript
       file: src/shared/posting.ts
       symbol: postingKey
-  group: Shared rules
   technology: TypeScript
 description: Normalizes a posting link into the key its description is stored under
 ---
