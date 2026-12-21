@@ -80,6 +80,21 @@ async function handshake(base: string): Promise<Session> {
 const label = (x: string | Labeled | null | undefined) =>
 	(typeof x === 'string' ? x : (x?.label ?? x?.name ?? x?.value ?? '')).trim();
 
+// A company can list one job once per language of its site, all under the
+// same id (seen on jobs.shima.capital in December 2026: auki.com/career/…,
+// auki.com/jp/career/…, auki.com/cn/career/…). The board counts every copy,
+// so they count towards its total; the job is kept once, preferring the copy
+// whose link names no language other than English.
+const LANGUAGE_SEGMENT = /^\/(?!en(?:-[a-z]{2})?\/)[a-z]{2}(?:-[a-z]{2})?\//i;
+
+function translated(applyUrl: string): boolean {
+	try {
+		return LANGUAGE_SEGMENT.test(new URL(applyUrl).pathname);
+	} catch {
+		return false;
+	}
+}
+
 function toJob(base: string, j: SearchJob): ScrapedJob | null {
 	const companySlug = j.companySlug ?? '';
 	const jobId = j.jobId ?? '';
@@ -133,6 +148,10 @@ export function considerBoard({
 		async list() {
 			let session = await handshake(base);
 			const byKey = new Map<string, ScrapedJob>();
+			// every distinct listing, translations included, which is what the
+			// board's total counts; a page overlapping the last one repeats a
+			// listing exactly and adds nothing here
+			const listings = new Set<string>();
 			let total = 0;
 			let sequence: string | undefined;
 			let renewed = false;
@@ -164,18 +183,23 @@ export function considerBoard({
 				let fresh = 0;
 				for (const raw of data.jobs ?? []) {
 					const job = toJob(base, raw);
-					if (job && !byKey.has(job.key)) {
+					if (!job) continue;
+					const listing = `${job.key} ${job.applyUrl}`;
+					if (listings.has(listing)) continue;
+					listings.add(listing);
+					fresh++;
+					const kept = byKey.get(job.key);
+					if (!kept || (translated(kept.applyUrl) && !translated(job.applyUrl))) {
 						byKey.set(job.key, job);
-						fresh++;
 					}
 				}
 				sequence = data.meta?.sequence ?? undefined;
-				if (!fresh || !sequence || (total && byKey.size >= total)) break;
+				if (!fresh || !sequence || (total && listings.size >= total)) break;
 			}
 			if (byKey.size === 0) throw new Error(`${base}: the board lists no jobs`);
 			// fail loudly rather than importing a partial list (see getro.ts)
-			if (total && byKey.size < total * 0.95) {
-				throw new Error(`${base}: collected ${byKey.size} of ${total} jobs`);
+			if (total && listings.size < total * 0.95) {
+				throw new Error(`${base}: collected ${listings.size} of ${total} jobs`);
 			}
 			return [...byKey.values()];
 		},
