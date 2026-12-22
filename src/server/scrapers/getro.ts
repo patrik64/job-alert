@@ -98,7 +98,11 @@ async function refreshBuildId(host: string, stale: string): Promise<string> {
 
 // where a job and its company live on the board; a board with no pages of
 // its own sends both to the fund's jobs page
-type PageUrls = (orgSlug: string, jobSlug: string) => { companyUrl: string; url: string };
+type PageUrls = (
+	orgSlug: string,
+	jobSlug: string,
+	job: ListJob
+) => { companyUrl: string; url: string };
 
 function toJob(pages: PageUrls, j: ListJob): ScrapedJob | null {
 	const org = j.organization ?? {};
@@ -122,7 +126,7 @@ function toJob(pages: PageUrls, j: ListJob): ScrapedJob | null {
 	return {
 		key: String(j.id),
 		company: org.name ?? '',
-		...pages(orgSlug, j.slug),
+		...pages(orgSlug, j.slug, j),
 		title: j.title ?? '',
 		applyUrl: j.url ?? '',
 		// the job functions travel with the detail only
@@ -177,16 +181,22 @@ function collectionList(collectionId: number, label: string, pageUrls: PageUrls)
 // A network that retired its getro front-end still answers on the search
 // api, but its jobs have no pages of their own any more: they link to the
 // fund's jobs page, and a description can only come from the posting's
-// applicant tracking system.
+// applicant tracking system. A fund whose own site gives every job a page
+// says where with jobUrl; one with no jobs page left links to the posting.
 export function getroApiBoard({
 	collectionId,
-	jobsPage
+	jobsPage,
+	jobUrl = () => jobsPage
 }: {
 	collectionId: number;
 	jobsPage: string;
+	jobUrl?: (job: { id: number; url?: string | null }) => string;
 }): JobBoardScraper {
 	return {
-		list: collectionList(collectionId, jobsPage, () => ({ companyUrl: '', url: jobsPage })),
+		list: collectionList(collectionId, jobsPage, (_org, _slug, job) => ({
+			companyUrl: '',
+			url: jobUrl(job) || jobsPage
+		})),
 
 		detail(job) {
 			return job.applyUrl ? atsDetail(job.applyUrl) : Promise.resolve(null);
@@ -201,11 +211,19 @@ export function getroBoard({
 	host: string;
 	collectionId: number;
 }): JobBoardScraper {
+	const list = collectionList(collectionId, host, (orgSlug, jobSlug) => ({
+		companyUrl: `https://${host}/companies/${orgSlug}`,
+		url: `https://${host}/companies/${orgSlug}/jobs/${jobSlug}`
+	}));
 	return {
-		list: collectionList(collectionId, host, (orgSlug, jobSlug) => ({
-			companyUrl: `https://${host}/companies/${orgSlug}`,
-			url: `https://${host}/companies/${orgSlug}/jobs/${jobSlug}`
-		})),
+		// the search api goes on answering for a board that was taken down,
+		// with the same jobs for ever (five boards sat frozen that way from
+		// 2026-11 on), so the board's own page has to be there first
+		async list() {
+			buildIds.delete(host);
+			await buildIdOf(host);
+			return list();
+		},
 
 		async detail(job) {
 			const m = job.url.match(/\/companies\/([^/]+)\/jobs\/([^/?#]+)/);
