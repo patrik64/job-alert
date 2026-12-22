@@ -100,8 +100,8 @@
 				finds Engineer, ops does not find DevOps
 			</li>
 			<li>
-				rust, go, c++, svelte, kotlin, react, devops and product manager find what their rss feeds
-				do — for the languages, a job whose description names one counts too
+				rust, go, c++, svelte, kotlin, react, devops, product manager and software architect find
+				what their rss feeds do — for the languages, a job whose description names one counts too
 			</li>
 			<li>
 				a term in "quotes" matches exactly: a title, company or location that is exactly that, or

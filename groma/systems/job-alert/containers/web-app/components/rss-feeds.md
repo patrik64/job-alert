@@ -39,12 +39,15 @@ groma:
     - scanner: typescript
       file: src/routes/rss-ux.xml/+server.ts
       symbol: GET
+    - scanner: typescript
+      file: src/routes/rss-software-architect.xml/+server.ts
+      symbol: GET
   technology: TypeScript, RSS 2.0
   icon: feed
 description: Topic feeds of each night's newcomers
 ---
 
-Defines the nine topics (rust, svelte, c++, go, devops, kotlin, react, product manager, ux) and how a job matches each: by title and job function, and for the languages by stored description text. After the nightly run it renders every feed once over a thirty-day window into stored rows, which the /rss-*.xml routes serve as they are. The topic matchers are shared with search, the jobs API and statistics.
+Defines the ten topics (rust, svelte, c++, go, devops, kotlin, react, product manager, software architect, ux) and how a job matches each: by title and job function, and for the languages by stored description text. After the nightly run it renders every feed once over a thirty-day window into stored rows, which the /rss-*.xml routes serve as they are. The topic matchers are shared with search, the jobs API and statistics.
 
 ## Relationships
 

@@ -1,4 +1,4 @@
-// The nine rss feeds in one place: what each is called, which of the
+// The ten rss feeds in one place: what each is called, which of the
 // window's newcomers it names, and the machinery that renders them all once —
 // right after the nightly run — into stored rows the routes serve as they
 // are. Rendering used to happen per request, and each render read the whole
@@ -18,6 +18,7 @@ import {
 	PRODUCT_MANAGER_FEED,
 	REACT_FEED,
 	RUST_FEED,
+	SOFTWARE_ARCHITECT_FEED,
 	SVELTE_FEED,
 	UX_FEED,
 	rssFeed,
@@ -90,6 +91,12 @@ const DEVOPS = /\bdev[\s-]?ops\b/i;
 const PM_TITLE = /\bproduct manage(?:r|ment)\b/i;
 const PM_FUNCTION = /\bproduct manager\b/i;
 
+// the trade by its full name, or the work it does — "Software Architect",
+// "Mobile Software Architecture", "Software Engineering Architect". An
+// architect alone is as soon a solutions, data or building one, and software
+// elsewhere in the title does not settle which
+const SOFTWARE_ARCHITECT = /\bsoftware (?:engineering )?architect(?:s|ure)?\b/i;
+
 // the trade in a title or job function — a trade is not a stack, so
 // descriptions are never read: half the engineering postings promise close
 // work with the ux team
@@ -134,6 +141,10 @@ export const TOPICS = {
 	// the one character stands for the space or hyphen the pattern allows
 	devops: trade(DEVOPS, ['%devops%', '%dev_ops%']),
 	'product-manager': { title: PM_TITLE, category: PM_FUNCTION, like: ['%product manage%'] },
+	'software-architect': trade(SOFTWARE_ARCHITECT, [
+		'%software architect%',
+		'%software engineering architect%'
+	]),
 	ux: trade(UX, ['%ux%', '%user experience%', '%graphic design%', '%graphics design%'])
 } satisfies Record<string, Topic>;
 export type TopicName = keyof typeof TOPICS;
@@ -181,6 +192,11 @@ export const FEEDS: { slug: string; spec: FeedSpec; topic: Topic }[] = [
 	{ slug: 'rss-cpp', spec: CPP_FEED, topic: TOPICS.cpp },
 	{ slug: 'rss-devops', spec: DEVOPS_FEED, topic: TOPICS.devops },
 	{ slug: 'rss-product-manager', spec: PRODUCT_MANAGER_FEED, topic: TOPICS['product-manager'] },
+	{
+		slug: 'rss-software-architect',
+		spec: SOFTWARE_ARCHITECT_FEED,
+		topic: TOPICS['software-architect']
+	},
 	{ slug: 'rss-ux', spec: UX_FEED, topic: TOPICS.ux }
 ];
 

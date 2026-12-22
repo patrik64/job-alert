@@ -19,6 +19,11 @@
 		{ key: 'svelte', title: 'svelte', href: '/rss-svelte.xml' },
 		{ key: 'devops', title: 'devops', href: '/rss-devops.xml' },
 		{ key: 'product-manager', title: 'product manager', href: '/rss-product-manager.xml' },
+		{
+			key: 'software-architect',
+			title: 'software architect',
+			href: '/rss-software-architect.xml'
+		},
 		{ key: 'ux', title: 'ux & graphic design', href: '/rss-ux.xml' }
 	];
 

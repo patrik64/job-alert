@@ -76,7 +76,8 @@ const TOPIC_WORDS = {
 	go: "'go' | 'golang':*",
 	cpp: "'c' | 'cpp':*",
 	devops: "'devops':* | 'dev' & 'ops'",
-	'product-manager': "'product' & 'manage':*"
+	'product-manager': "'product' & 'manage':*",
+	'software-architect': "'software' & 'architect':*"
 } satisfies Partial<Record<TopicName, string>>;
 type SearchTopic = keyof typeof TOPIC_WORDS;
 
@@ -91,7 +92,8 @@ const TOPIC_TERMS: Record<string, SearchTopic> = {
 	cpp: 'cpp',
 	devops: 'devops',
 	'dev ops': 'devops',
-	'product manager': 'product-manager'
+	'product manager': 'product-manager',
+	'software architect': 'software-architect'
 };
 
 const FIELDS = ['title', 'company', 'category', 'sector', 'location'] as const;

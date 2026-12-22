@@ -3,7 +3,7 @@
 // linking to its page on the board. A night on boards this size can run to
 // thousands of jobs, so a fund's line names the first hundred and counts
 // the rest. Every feed is narrowed to one trade or language (devops, rust,
-// go, c++, svelte, product manager) — an unnarrowed feed of such nights
+// go, c++, svelte, product manager, …) — an unnarrowed feed of such nights
 // would be unreadable.
 
 import { FUNDS } from '../shared/funds';
@@ -130,6 +130,15 @@ export const PRODUCT_MANAGER_FEED: FeedSpec = {
 		`New product manager jobs at the portfolio companies of ${FUNDS.length} venture capital funds: ` +
 		'one item per night that found some.',
 	headline: (n) => `${n} new product manager ${n === 1 ? 'job' : 'jobs'} at vc-backed companies`
+};
+
+export const SOFTWARE_ARCHITECT_FEED: FeedSpec = {
+	url: `${SITE_URL}/rss-software-architect.xml`,
+	title: `${SITE_NAME} — software architect`,
+	description:
+		`New software architect jobs at the portfolio companies of ${FUNDS.length} venture capital funds: ` +
+		'one item per night that found some.',
+	headline: (n) => `${n} new software architect ${n === 1 ? 'job' : 'jobs'} at vc-backed companies`
 };
 
 export const UX_FEED: FeedSpec = {

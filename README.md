@@ -31,7 +31,8 @@ live at https://job-alert-pax.vercel.app/
   through a word index: words match from their start ("eng" finds
   "Engineer"; a one-letter word, as in "C#", only as a whole word). A term
   naming a feed's topic — rust, go or golang, c++ or cpp, svelte, kotlin,
-  react, devops, product manager — finds what that feed does, for the
+  react, devops, product manager, software architect — finds what that feed
+  does, for the
   languages including jobs whose stored description names them. Terms combine
   with uppercase `AND` and `OR` (`AND` binds tighter); a term in `"quotes"`
   must match a title, company or location exactly, or be a whole
@@ -69,6 +70,7 @@ live at https://job-alert-pax.vercel.app/
   - `/rss-kotlin.xml` — kotlin jobs
   - `/rss-react.xml` — react jobs
   - `/rss-product-manager.xml` — product manager jobs
+  - `/rss-software-architect.xml` — software architect jobs
   - `/rss-ux.xml` — ux & graphic design jobs
 
 Every job row shows when the job was first encountered ("first seen"). Job
@@ -91,7 +93,7 @@ every parameter.
 | `exclude` | words that rule a job out, matched as in `title` |
 | `company` | words in the company name, matched as in `title` |
 | `fund` | fund slugs, any of them |
-| `topic` | the rss feeds' topics, any of them: `rust`, `svelte`, `kotlin`, `react`, `go`, `cpp`, `devops`, `product-manager`, `ux` |
+| `topic` | the rss feeds' topics, any of them: `rust`, `svelte`, `kotlin`, `react`, `go`, `cpp`, `devops`, `product-manager`, `software-architect`, `ux` |
 | `remote` | `only`, `none` or `any` (default) — as the location says |
 | `region` | where the job can be done from, any of `eu`, `uk`, `europe`, `us`, `canada`, `latam`, `apac`, `mena`, `africa` — and `unknown`, a location naming no place (a bare "Remote") |
 | `salary` | `only`: jobs publishing a figure |
@@ -245,6 +247,9 @@ no language.
   or "product management" in the title, or a job function saying literally
   "product manager" (the boards' Product Management tag also hangs on
   marketing and production roles, so it does not count on its own)
+- `/rss-software-architect.xml` — the software architect jobs: "software
+  architect", "software architecture" or "software engineering architect" in
+  the title or function; other architects (solutions, data, cloud) stay out
 - `/rss-ux.xml` — the ux & graphic design jobs: "ux", "user experience" or
   "graphic design(er)" in the title or function — never in the description,
   where every second engineering posting promises close work with the ux team

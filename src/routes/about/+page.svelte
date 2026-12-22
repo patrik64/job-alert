@@ -114,6 +114,13 @@
 				> — product manager jobs
 			</li>
 			<li>
+				<a
+					href="/rss-software-architect.xml"
+					target="_blank"
+					class="font-semibold text-white underline">rss-software-architect.xml</a
+				> — software architect jobs
+			</li>
+			<li>
 				<a href="/rss-ux.xml" target="_blank" class="font-semibold text-white underline"
 					>rss-ux.xml</a
 				> — ux &amp; graphic design jobs
