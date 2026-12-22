@@ -81,9 +81,6 @@ groma:
       file: src/server/scrapers/anthemis.ts
       symbol: board
     - scanner: typescript
-      file: src/server/scrapers/atlanticbridge.ts
-      symbol: board
-    - scanner: typescript
       file: src/server/scrapers/atlanticlabs.ts
       symbol: board
     - scanner: typescript
@@ -184,9 +181,6 @@ groma:
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/cantos.ts
-      symbol: board
-    - scanner: typescript
-      file: src/server/scrapers/canvas.ts
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/castleisland.ts
@@ -396,9 +390,6 @@ groma:
       file: src/server/scrapers/framework.ts
       symbol: board
     - scanner: typescript
-      file: src/server/scrapers/freestyle.ts
-      symbol: board
-    - scanner: typescript
       file: src/server/scrapers/fristcressey.ts
       symbol: board
     - scanner: typescript
@@ -544,9 +535,6 @@ groma:
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/leadout.ts
-      symbol: board
-    - scanner: typescript
-      file: src/server/scrapers/learn.ts
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/leftlane.ts
@@ -790,9 +778,6 @@ groma:
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/samaipata.ts
-      symbol: board
-    - scanner: typescript
-      file: src/server/scrapers/sandbox.ts
       symbol: board
     - scanner: typescript
       file: src/server/scrapers/scifi.ts
