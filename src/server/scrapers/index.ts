@@ -25,7 +25,6 @@ import { board as amplify } from './amplify';
 import { board as amplifyla } from './amplifyla';
 import { board as amplitude } from './amplitude';
 import { board as anthemis } from './anthemis';
-import { board as atlanticbridge } from './atlanticbridge';
 import { board as atlanticlabs } from './atlanticlabs';
 import { board as atlas } from './atlas';
 import { board as atomico } from './atomico';
@@ -60,7 +59,6 @@ import { board as byfounders } from './byfounders';
 import { board as canaan } from './canaan';
 import { board as canapi } from './canapi';
 import { board as cantos } from './cantos';
-import { board as canvas } from './canvas';
 import { board as castleisland } from './castleisland';
 import { board as cdp } from './cdp';
 import { board as celesta } from './celesta';
@@ -130,7 +128,6 @@ import { board as foundersfactory } from './foundersfactory';
 import { board as foundry } from './foundry';
 import { board as fprime } from './fprime';
 import { board as framework } from './framework';
-import { board as freestyle } from './freestyle';
 import { board as fristcressey } from './fristcressey';
 import { board as further } from './further';
 import { board as future } from './future';
@@ -180,7 +177,6 @@ import { board as kickstart } from './kickstart';
 import { board as kindred } from './kindred';
 import { board as launchcapital } from './launchcapital';
 import { board as leadout } from './leadout';
-import { board as learn } from './learn';
 import { board as leftlane } from './leftlane';
 import { board as lererhippeau } from './lererhippeau';
 import { board as lightbank } from './lightbank';
@@ -262,7 +258,6 @@ import { board as rre } from './rre';
 import { board as s2g } from './s2g';
 import { board as s3vc } from './s3vc';
 import { board as samaipata } from './samaipata';
-import { board as sandbox } from './sandbox';
 import { board as scifi } from './scifi';
 import { board as scribble } from './scribble';
 import { board as seedcamp } from './seedcamp';
@@ -349,7 +344,6 @@ const impls: Record<string, JobBoardScraper> = {
 	amplifyla,
 	amplitude,
 	anthemis,
-	atlanticbridge,
 	atlanticlabs,
 	atlas,
 	atomico,
@@ -384,7 +378,6 @@ const impls: Record<string, JobBoardScraper> = {
 	canaan,
 	canapi,
 	cantos,
-	canvas,
 	castleisland,
 	cdp,
 	celesta,
@@ -454,7 +447,6 @@ const impls: Record<string, JobBoardScraper> = {
 	foundry,
 	fprime,
 	framework,
-	freestyle,
 	fristcressey,
 	further,
 	future,
@@ -504,7 +496,6 @@ const impls: Record<string, JobBoardScraper> = {
 	kindred,
 	launchcapital,
 	leadout,
-	learn,
 	leftlane,
 	lererhippeau,
 	lightbank,
@@ -586,7 +577,6 @@ const impls: Record<string, JobBoardScraper> = {
 	s2g,
 	s3vc,
 	samaipata,
-	sandbox,
 	scifi,
 	scribble,
 	seedcamp,
